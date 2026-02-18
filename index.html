@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FZSajiHacking Terminal</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ff00;
+    font-family:monospace;
+    overflow:hidden;
+}
+
+header{
+    background:#001100;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid #00ff00;
+}
+
+header h1{
+    margin:0;
+    color:#00ff00;
+}
+
+nav a{
+    color:#00ff00;
+    margin:0 10px;
+    text-decoration:none;
+}
+
+nav a:hover{
+    text-shadow:0 0 10px #00ff00;
+}
+
+.terminal{
+    padding:20px;
+    height:85vh;
+    overflow-y:auto;
+}
+
+.input-line{
+    display:flex;
+}
+
+input{
+    background:black;
+    border:none;
+    color:#00ff00;
+    font-family:monospace;
+    width:100%;
+    outline:none;
+}
+
+.blink{
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FZSajiHacking</h1>
+    <nav>
+        <a href="#">Terminal</a>
+        <a href="#">Surveillance</a>
+        <a href="#">Miner</a>
+        <a href="#">Cracker</a>
+    </nav>
+</header>
+
+<div class="terminal" id="terminal">
+<div>Type <b>help</b> to see commands</div>
+</div>
+
+<div class="input-line">
+<span>root@fzsaji:~$ </span>
+<input type="text" id="command" autofocus>
+</div>
+
+<script>
+const terminal = document.getElementById("terminal");
+const input = document.getElementById("command");
+
+function print(text){
+    terminal.innerHTML += "<div>"+text+"</div>";
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+function fakeLoading(message){
+    let percent = 0;
+    let interval = setInterval(()=>{
+        percent+=10;
+        print(message+" "+percent+"%");
+        if(percent>=100) clearInterval(interval);
+    },200);
+}
+
+input.addEventListener("keydown", function(e){
+    if(e.key==="Enter"){
+        let cmd = input.value.trim();
+        print("root@fzsaji:~$ "+cmd);
+        runCommand(cmd);
+        input.value="";
+    }
+});
+
+function runCommand(cmd){
+
+switch(cmd){
+
+case "help":
+print("Available Commands:");
+print("scan, ip-trace, port-scan, access, firewall-bypass");
+print("decrypt, encrypt, database, bitcoin-mine");
+print("password-crack, camera-access, satellite-link");
+print("nuclear-launch, remote-control");
+print("system-info, clear, matrix, download-data, shutdown");
+break;
+
+case "scan":
+fakeLoading("Scanning target server...");
+break;
+
+case "ip-trace":
+print("Tracing IP Address...");
+fakeLoading("Locating...");
+break;
+
+case "port-scan":
+fakeLoading("Scanning open ports...");
+break;
+
+case "access":
+fakeLoading("Gaining system access...");
+break;
+
+case "firewall-bypass":
+fakeLoading("Bypassing firewall...");
+break;
+
+case "decrypt":
+fakeLoading("Decrypting encrypted files...");
+break;
+
+case "encrypt":
+fakeLoading("Encrypting sensitive data...");
+break;
+
+case "database":
+fakeLoading("Accessing secret database...");
+break;
+
+case "bitcoin-mine":
+fakeLoading("Mining bitcoin...");
+break;
+
+case "password-crack":
+fakeLoading("Cracking password...");
+break;
+
+case "camera-access":
+fakeLoading("Accessing CCTV cameras...");
+break;
+
+case "satellite-link":
+fakeLoading("Connecting to satellite...");
+break;
+
+case "nuclear-launch":
+fakeLoading("Launching nuclear protocol...");
+break;
+
+case "remote-control":
+fakeLoading("Remote system control activated...");
+break;
+
+case "system-info":
+print("OS: FZSaji Linux 6.0");
+print("RAM: 32GB");
+print("CPU: Quantum Core X");
+break;
+
+case "matrix":
+document.body.style.background="black";
+setInterval(()=>{
+print(Math.random().toString(36).substring(2,15));
+},200);
+break;
+
+case "download-data":
+fakeLoading("Downloading classified files...");
+break;
+
+case "shutdown":
+print("System shutting down...");
+setTimeout(()=>{document.body.innerHTML="<h1 style='color:red;text-align:center;margin-top:20%;'>SYSTEM OFFLINE</h1>";},2000);
+break;
+
+case "clear":
+terminal.innerHTML="";
+break;
+
+default:
+print("Command not found. Type help.");
+}
+
+}
+</script>
+
+</body>
+</html>
